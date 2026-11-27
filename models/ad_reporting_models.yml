@@ -27,6 +27,8 @@ models:
                 severity: warn
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: clicks
         description: '{{ doc("clicks") }}'
       - name: impressions
@@ -61,6 +63,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
       - name: campaign_name
@@ -106,6 +110,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
       - name: campaign_name
@@ -153,6 +159,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
         data_tests:
@@ -195,6 +203,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
       - name: campaign_name
@@ -248,6 +258,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
       - name: campaign_name
@@ -311,6 +323,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id") }}'
       - name: campaign_name
@@ -375,6 +389,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id_geo") }}'
       - name: campaign_name
@@ -419,6 +435,8 @@ models:
         description: '{{ doc("account_id") }}'
       - name: account_name
         description: '{{ doc("account_name") }}'
+      - name: currency
+        description: '{{ doc("currency") }}'
       - name: campaign_id
         description: '{{ doc("campaign_id_geo") }}'
       - name: campaign_name

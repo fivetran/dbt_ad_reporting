@@ -32,6 +32,7 @@ google_ads as (
         platform='google_ads', 
         report_type='keyword', 
         field_mapping={
+                'currency': 'currency_code',
                 'keyword_id': 'criterion_id',
             },
         relation=ref('google_ads__keyword_report')
@@ -46,6 +47,7 @@ microsoft_ads as (
         platform='microsoft_ads', 
         report_type='keyword', 
         field_mapping={
+                'currency': 'currency_code',
                 'keyword_text': 'keyword_name',
                 'keyword_match_type': 'match_type'
             },
@@ -61,6 +63,7 @@ pinterest_ads as (
         platform='pinterest_ads', 
         report_type='keyword', 
         field_mapping={
+                'currency': 'currency_code',
                 'account_id': 'advertiser_id',
                 'account_name': 'advertiser_name',
                 'keyword_text': 'keyword_value',
@@ -100,6 +103,7 @@ amazon_ads as (
         platform='amazon_ads', 
         report_type='keyword', 
         field_mapping={
+                'currency': 'currency_code',
                 'spend': 'cost',
                 'keyword_match_type': 'match_type',
                 'conversions': 'purchases_30_d',

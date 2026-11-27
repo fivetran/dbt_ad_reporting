@@ -1,7 +1,7 @@
 {% macro get_query(platform=None, report_type=None, field_mapping=None, relation=None) %}
 
 {%- set consistent_fields = ['spend', 'impressions', 'clicks', 'conversions', 'conversions_value'] -%}
-{%- set account_fields = ['account_id', 'account_name'] -%}
+{%- set account_fields = ['account_id', 'account_name', 'currency'] -%}
 {%- set campaign_fields = ['campaign_id', 'campaign_name'] -%}
 {%- set ad_group_fields = ['ad_group_id', 'ad_group_name'] -%}
 {%- set ad_fields = ['ad_id', 'ad_name'] -%}
@@ -259,7 +259,7 @@ select
     {% elif field in ['spend', 'conversions', 'conversions_value'] -%}
     cast({{ final_fields_superset[field] }} as {{ dbt.type_float() }}) as {{ field }}
 
-    {% elif '_id' in field or '_name' in field or 'url' in field or 'utm' in field or field in ['keyword_match_type', 'keyword_text', 'search_match_type', 'search_query', 'country', 'country_code', 'region'] -%}
+    {% elif '_id' in field or '_name' in field or 'url' in field or 'utm' in field or field in ['keyword_match_type', 'keyword_text', 'search_match_type', 'search_query', 'country', 'country_code', 'region', 'currency'] -%}
     cast({{ final_fields_superset[field] }} as {{ dbt.type_string() }}) as {{ field }}
 
     {# This is the case for the rest of fields (passthrough_metrics) #}

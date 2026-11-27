@@ -58,6 +58,7 @@ aggregated as (
         platform,
         account_id,
         account_name,
+        currency,
         campaign_id,
         campaign_name,
         standardized_country as country,
@@ -72,7 +73,7 @@ aggregated as (
         {{ ad_reporting_persist_pass_through_columns(pass_through_variable='ad_reporting__country_passthrough_metrics', transform = 'sum', alias_fields=['conversions', 'conversions_value']) }}
 
     from map_countries_and_codes
-    {{ dbt_utils.group_by(10) }}
+    {{ dbt_utils.group_by(11) }}
 )
 
 select *

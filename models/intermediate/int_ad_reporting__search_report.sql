@@ -13,6 +13,7 @@ microsoft_ads as (
         platform='microsoft_ads', 
         report_type='search', 
         field_mapping={
+                'currency': 'currency_code',
                 'keyword_text': 'keyword_name',
                 'search_match_type': 'match_type'
             },
@@ -48,6 +49,7 @@ amazon_ads as (
         platform='amazon_ads', 
         report_type='search', 
         field_mapping={
+                'currency': 'currency_code',
                 'spend': 'cost',
                 'search_match_type': 'match_type',
                 'search_query': 'search_term',
@@ -66,6 +68,7 @@ google_ads as (
         platform='google_ads', 
         report_type='search', 
         field_mapping={
+                'currency': 'currency_code',
                 'search_match_type': 'search_term_match_type',
                 'search_query': 'search_term',
                 'keyword_id': 'criterion_id'
