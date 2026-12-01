@@ -1,12 +1,12 @@
 packages:
   - package: fivetran/amazon_ads
-    version: [">=1.5.0", "<1.6.0"]
+    version: 1.5.0-a1
 
   - package: fivetran/apple_search_ads
     version: [">=1.4.0", "<1.5.0"]
 
   - package: fivetran/facebook_ads
-    version: [">=1.8.0", "<1.9.0"]
+    version: 1.8.0-a1
 
   - package: fivetran/google_ads
     version: [">=1.5.0", "<1.6.0"]
@@ -15,10 +15,10 @@ packages:
     version: [">=1.4.0", "<1.5.0"]
 
   - package: fivetran/microsoft_ads
-    version: [">=1.5.0", "<1.6.0"]
+    version: 1.5.0-a1
 
   - package: fivetran/pinterest
-    version: [">=1.5.0", "<1.6.0"]
+    version: 1.5.0-a1
 
   - package: fivetran/reddit_ads
     version: [">=1.7.0", "<1.8.0"]
@@ -30,4 +30,4 @@ packages:
     version: [">=1.7.0", "<1.8.0"]
 
   - package: fivetran/twitter_ads
-    version: [">=1.5.0", "<1.6.0"]
+    version: 1.5.0-a1

@@ -1,4 +1,4 @@
-version: 2.10.0
+version: 2.10.0-a1
 schema_data_changes:
   entries:
   - models:
@@ -23,23 +23,23 @@ new_features:
 dependencies:
 - package: fivetran/amazon_ads
   old_version: '[">=1.4.0", "<1.5.0"]'
-  new_version: '[">=1.5.0", "<1.6.0"]'
+  new_version: 1.5.0-a1
   description: Adds profile currency to the account, campaign, ad group, ad, keyword and search reports.
 - package: fivetran/facebook_ads
   old_version: '[">=1.7.0", "<1.8.0"]'
-  new_version: '[">=1.8.0", "<1.9.0"]'
+  new_version: 1.8.0-a1
   description: Adds account currency to the campaign, ad set, ad and URL reports.
 - package: fivetran/microsoft_ads
   old_version: '[">=1.4.0", "<1.5.0"]'
-  new_version: '[">=1.5.0", "<1.6.0"]'
+  new_version: 1.5.0-a1
   description: Adds account currency to the search report.
 - package: fivetran/pinterest
   old_version: '[">=1.4.0", "<1.5.0"]'
-  new_version: '[">=1.5.0", "<1.6.0"]'
+  new_version: 1.5.0-a1
   description: Adds advertiser currency to the reports below the advertiser level.
 - package: fivetran/twitter_ads
   old_version: '[">=1.4.0", "<1.5.0"]'
-  new_version: '[">=1.5.0", "<1.6.0"]'
+  new_version: 1.5.0-a1
   description: Adds account currency to the account report.
 under_the_hood:
 - description: Fixes seed referential gaps (report rows pointing at ids missing from the
