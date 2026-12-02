@@ -1,0 +1,17 @@
+version: 2.9.1
+pr_number: 196
+schema_data_changes:
+  entries:
+  - models:
+    - '[ad_reporting__monthly_campaign_region_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__monthly_campaign_region_report)'
+    change_type: Changed field/model
+    old: Passthrough columns persisted from `ad_reporting__country_passthrough_metrics`
+    new: Passthrough columns persisted from `ad_reporting__region_passthrough_metrics`
+    notes: Metrics set in the region variable were dropped from the report, and setting
+      only the country variable caused the model to error.
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Identified and fixed the incorrect passthrough variable.
+  pr_number: 192
+date: '2026-11-30'
