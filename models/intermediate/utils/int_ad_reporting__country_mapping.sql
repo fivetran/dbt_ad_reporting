@@ -266,14 +266,14 @@
 ] %}
 
 {#
-Postgres and DuckDB require double single quotes '' to escape a single quote in a string
+Postgres, DuckDB, and LakeCompute require double single quotes '' to escape a single quote in a string
 The other warehouses use a backslash \ to escape a single quote in a string
 #}
 
 with create_country_mapping as (
     {%- for country in country_mapping %}
     select
-        '{{ country.country_name | replace("'", "''") if target.type in ("postgres", "duckdb") else country.country_name | replace("'", "\\'") }}' as country_name,
+        '{{ country.country_name | replace("'", "''") if target.type in ("postgres", "duckdb", "lakecompute") else country.country_name | replace("'", "\\'") }}' as country_name,
         '{{ country.alternative_country_name | replace("'", "''") if target.type in ("postgres", "duckdb") else country.alternative_country_name | replace("'", "\\'") }}' as alternative_country_name,
         '{{ country.country_code }}' as country_code,
         '{{ country.global_region }}' as global_region
