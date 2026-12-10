@@ -13,18 +13,19 @@ schema_data_changes:
     - '[ad_reporting__monthly_campaign_region_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__monthly_campaign_region_report)'
     change_type: New column
     is_breaking: false
-    notes: Adds `currency`, the account's currency code from each platform. Spend and other
-      monetary values are labeled with this currency, not converted, so group by `currency`
-      before summing across accounts or platforms. See the
-      [DECISIONLOG](https://github.com/fivetran/dbt_ad_reporting/blob/main/DECISIONLOG.md) for details.
+    notes: Adds `currency`, the account's currency code from each platform. Spend
+      and other monetary values are labeled with this currency, not converted, so
+      group by `currency` before summing across accounts or platforms. See the [DECISIONLOG](https://github.com/fivetran/dbt_ad_reporting/blob/main/DECISIONLOG.md)
+      for details.
 new_features:
-- description: Adds `currency` as a dimension in the `ad_reporting__ad_report` semantic model,
-    so metrics can be grouped by currency.
+- description: Adds `currency` as a dimension in the `ad_reporting__ad_report` semantic
+    model, so metrics can be grouped by currency.
 dependencies:
 - package: fivetran/amazon_ads
   old_version: '[">=1.4.0", "<1.5.0"]'
   new_version: 1.5.0-a1
-  description: Adds profile currency to the account, campaign, ad group, ad, keyword and search reports.
+  description: Adds profile currency to the account, campaign, ad group, ad, keyword
+    and search reports.
 - package: fivetran/facebook_ads
   old_version: '[">=1.7.0", "<1.8.0"]'
   new_version: 1.8.0-a1
@@ -42,8 +43,9 @@ dependencies:
   new_version: 1.5.0-a1
   description: Adds account currency to the account report.
 under_the_hood:
-- description: Fixes seed referential gaps (report rows pointing at ids missing from the
-    history seeds) so currency can be tested with no NULLs. Metric totals are unchanged.
-- description: Adds non-USD accounts to the seeds (EUR, GBP, CAD) so the end models are tested
-    with more than one currency.
+- description: Fixes seed referential gaps (report rows pointing at ids missing from
+    the history seeds) so currency can be tested with no NULLs. Metric totals are
+    unchanged.
+- description: Adds non-USD accounts to the seeds (EUR, GBP, CAD) so the end models
+    are tested with more than one currency.
 date: '2026-11-27'
