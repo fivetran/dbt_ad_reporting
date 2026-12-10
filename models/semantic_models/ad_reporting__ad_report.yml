@@ -43,6 +43,8 @@ semantic_models:
         type: categorical
       - name: account_name
         type: categorical
+      - name: currency
+        type: categorical
       - name: ad_name
         type: categorical
       - name: date_day

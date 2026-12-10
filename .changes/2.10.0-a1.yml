@@ -1,0 +1,51 @@
+version: 2.10.0-a1
+schema_data_changes:
+  entries:
+  - models:
+    - '[ad_reporting__account_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__account_report)'
+    - '[ad_reporting__campaign_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__campaign_report)'
+    - '[ad_reporting__ad_group_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__ad_group_report)'
+    - '[ad_reporting__ad_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__ad_report)'
+    - '[ad_reporting__url_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__url_report)'
+    - '[ad_reporting__keyword_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__keyword_report)'
+    - '[ad_reporting__search_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__search_report)'
+    - '[ad_reporting__monthly_campaign_country_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__monthly_campaign_country_report)'
+    - '[ad_reporting__monthly_campaign_region_report](https://fivetran.github.io/dbt_ad_reporting/#!/model/model.ad_reporting.ad_reporting__monthly_campaign_region_report)'
+    change_type: New column
+    is_breaking: false
+    notes: Adds `currency`, the account's currency code from each platform. Spend
+      and other monetary values are labeled with this currency, not converted, so
+      group by `currency` before summing across accounts or platforms. See the [DECISIONLOG](https://github.com/fivetran/dbt_ad_reporting/blob/main/DECISIONLOG.md)
+      for details.
+new_features:
+- description: Adds `currency` as a dimension in the `ad_reporting__ad_report` semantic
+    model, so metrics can be grouped by currency.
+dependencies:
+- package: fivetran/amazon_ads
+  old_version: '[">=1.4.0", "<1.5.0"]'
+  new_version: 1.5.0-a1
+  description: Adds profile currency to the account, campaign, ad group, ad, keyword
+    and search reports.
+- package: fivetran/facebook_ads
+  old_version: '[">=1.7.0", "<1.8.0"]'
+  new_version: 1.8.0-a1
+  description: Adds account currency to the campaign, ad set, ad and URL reports.
+- package: fivetran/microsoft_ads
+  old_version: '[">=1.4.0", "<1.5.0"]'
+  new_version: 1.5.0-a1
+  description: Adds account currency to the search report.
+- package: fivetran/pinterest
+  old_version: '[">=1.4.0", "<1.5.0"]'
+  new_version: 1.5.0-a1
+  description: Adds advertiser currency to the reports below the advertiser level.
+- package: fivetran/twitter_ads
+  old_version: '[">=1.4.0", "<1.5.0"]'
+  new_version: 1.5.0-a1
+  description: Adds account currency to the account report.
+under_the_hood:
+- description: Fixes seed referential gaps (report rows pointing at ids missing from
+    the history seeds) so currency can be tested with no NULLs. Metric totals are
+    unchanged.
+- description: Adds non-USD accounts to the seeds (EUR, GBP, CAD) so the end models
+    are tested with more than one currency.
+date: '2026-11-27'

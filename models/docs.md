@@ -2,6 +2,8 @@
 
 {% docs account_name %} The name of the account, if present in the source data.{% enddocs %}
 
+{% docs currency %} The currency code of the account (for example EUR), taken from each platform. Spend and other monetary values are in this currency and are not converted, so group by `currency` before summing across accounts or platforms.{% enddocs %}
+
 {% docs ad_group_id %} The ID representing the ad group, if present in the source data.{% enddocs %}
 
 {% docs ad_group_name %} The name of the ad group, if present in the source data.{% enddocs %}

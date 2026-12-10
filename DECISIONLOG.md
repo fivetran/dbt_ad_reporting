@@ -70,3 +70,9 @@ Most of the models in this package reflect ad data at the daily grain for each p
 We have opted for this grain because Linkedin Ads currently only provides geographic performance data by month. Therefore, we have rolled up other platforms' country and region reports from the day to month to align with Linkedin Ads. The upstream individual platforms' models (such as `tiktok_ads__campaign_country_report` or `microsoft_ads__campaign_region_report`) remain at the daily grain and can be leveraged.
 
 Please reach out and create an [issue](https://github.com/fivetran/dbt_ad_reporting/issues) if you would like to see daily geo-based Ad Reporting reports.
+
+### Account Currency
+Each end model has a `currency` column with the account's currency code, taken from each platform (the field is named `currency`, `currency_code`, `account_currency` or `campaign_currency` depending on the platform). Spend and other monetary values are labeled with this currency, not converted. Converting would need exchange rates and a rate-date choice, which depend on each customer's reporting needs, so totals across accounts or platforms should be grouped by `currency`, or joined to the customer's own exchange rates on `currency` and `date_day`.
+
+We assume one currency per account and use each platform's latest account record. If an account's currency ever changed, earlier dates show the latest currency. Twitter (X) accounts have no currency field, so `dbt_twitter` derives it from the account's campaigns, and leaves it null if they disagree.
+

@@ -8,6 +8,7 @@ with
     {{ get_query(
         platform=package,
         report_type='ad',
+        field_mapping=({'currency': 'currency_code'} if package in ['google_ads', 'microsoft_ads'] else none),
         relation=ref(package ~ '__ad_report')
     ) }}
 ),
@@ -76,6 +77,7 @@ pinterest_ads as (
         platform='pinterest_ads', 
         report_type='ad', 
         field_mapping={
+                'currency': 'currency_code',
                 'account_id': 'advertiser_id',
                 'account_name': 'advertiser_name',
                 'ad_id': 'pin_promotion_id',
@@ -153,6 +155,7 @@ amazon_ads as (
         platform='amazon_ads', 
         report_type='ad', 
         field_mapping={
+                'currency': 'currency_code',
                 'spend': 'cost',
                 'ad_name': 'advertised_asin',
                 'conversions': 'purchases_30_d',

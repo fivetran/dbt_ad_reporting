@@ -15,6 +15,7 @@ aggregated as (
         platform,
         account_id,
         account_name,
+        currency,
         sum(clicks) as clicks,
         sum(impressions) as impressions,
         sum(spend) as spend,
@@ -24,7 +25,7 @@ aggregated as (
         {{ ad_reporting_persist_pass_through_columns(pass_through_variable='ad_reporting__account_passthrough_metrics', transform = 'sum', alias_fields=['conversions', 'conversions_value']) }}
 
     from base
-    {{ dbt_utils.group_by(5) }}
+    {{ dbt_utils.group_by(6) }}
 )
 
 select *

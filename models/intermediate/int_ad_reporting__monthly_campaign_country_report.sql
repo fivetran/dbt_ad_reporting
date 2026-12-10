@@ -19,6 +19,7 @@ facebook_ads as (
         platform='facebook_ads', 
         report_type='country', 
         field_mapping={
+                'currency': 'account_currency',
                 'campaign_id': 'null',
                 'campaign_name': "'Account-level'",
                 'conversions_value': 'null',
@@ -38,6 +39,7 @@ linkedin_ads as (
         platform='linkedin_ads', 
         report_type='country', 
         field_mapping={
+                'currency': 'account_currency',
                 'campaign_id': 'campaign_group_id',
                 'campaign_name': 'campaign_group_name',
                 'spend': 'cost',
@@ -58,6 +60,7 @@ microsoft_ads as (
         platform='microsoft_ads', 
         report_type='country', 
         field_mapping={
+                'currency': 'currency_code',
                 'country_code': 'null'
             },
         relation=ref('microsoft_ads__campaign_country_report')
@@ -73,6 +76,7 @@ pinterest_ads as (
         platform='pinterest_ads', 
         report_type='country', 
         field_mapping={
+                'currency': 'currency_code',
                 'account_id': 'advertiser_id',
                 'account_name': 'advertiser_name',
                 'conversions': 'total_conversions',
@@ -147,6 +151,7 @@ twitter_ads as (
         platform='twitter_ads', 
         report_type='country', 
         field_mapping={
+                'currency': 'campaign_currency',
                 'conversions': 'total_conversions',
                 'conversions_value': 'total_conversions_sale_amount',
                 'country_code': 'null'
